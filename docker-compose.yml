@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: sigma_assist_db
+    environment:
+      POSTGRES_USER: sigma
+      POSTGRES_PASSWORD: sigma_pw
+      POSTGRES_DB: sigma_assist
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
